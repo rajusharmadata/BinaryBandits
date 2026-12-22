@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const navigate = useNavigate();
@@ -32,9 +32,9 @@ export default function Contact() {
     e.preventDefault();
 
     // EmailJS configuration
-    const serviceID = 'service_4lgeee1'; // Replace with your EmailJS Service ID
-    const templateID = 'template_r75vt0c'; // Replace with your EmailJS Template ID
-    const userID = 'qSZpsNRPoHznAtSHj'; // Replace with your EmailJS User ID
+    const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_4lgeee1'; // Public EmailJS client ID; override via VITE_EMAILJS_SERVICE_ID
+    const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_r75vt0c'; // Public EmailJS client ID; override via VITE_EMAILJS_TEMPLATE_ID
+    const userID = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'qSZpsNRPoHznAtSHj'; // Public EmailJS client ID; override via VITE_EMAILJS_PUBLIC_KEY
 
     const templateParams = {
       from_name: formData.name,

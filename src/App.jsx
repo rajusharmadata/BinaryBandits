@@ -38,6 +38,7 @@ function App() {
   return (
     <Router>
       <Layout />
+      <Analytics />
     </Router>
   );
 }
